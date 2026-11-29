@@ -1,0 +1,6 @@
+{
+  "name": "Thu Thập Điện Nước Nhà Trọ",
+  "description": "Hệ thống thu thập chỉ số nước từ người thuê, ghi chỉ số điện nước tối ưu trên điện thoại và quản lý 119 phòng nhà trọ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
