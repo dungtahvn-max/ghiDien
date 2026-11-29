@@ -167,9 +167,6 @@ export function TenantPortal({
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 text-balance leading-tight">
                 Gửi số nước tháng {monthNumber}
               </h1>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                Chọn đúng dãy, số phòng và nhập chỉ số đang hiển thị trên đồng hồ nước của phòng bạn.
-              </p>
             </div>
 
             {settings.announcement.trim() !== '' && (
@@ -199,12 +196,7 @@ export function TenantPortal({
             {loading ? (
               <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-5 animate-pulse">
                 <div className="h-5 w-40 bg-slate-200 rounded" />
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="h-14 bg-slate-100 rounded-xl" />
-                  <div className="h-14 bg-slate-100 rounded-xl" />
-                  <div className="h-14 bg-slate-100 rounded-xl" />
-                  <div className="h-14 bg-slate-100 rounded-xl" />
-                </div>
+                <div className="h-12 bg-slate-100 rounded-xl" />
                 <div className="h-12 bg-slate-100 rounded-xl" />
                 <div className="h-20 bg-slate-100 rounded-xl" />
                 <div className="h-13 bg-slate-200 rounded-xl" />
@@ -281,35 +273,30 @@ export function TenantPortal({
                 className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-7 space-y-6"
                 noValidate
               >
-                {/* Step 1: Select Zone */}
-                <fieldset className="space-y-2.5">
-                  <legend className="text-sm font-bold text-slate-900">
+                {/* Step 1: Select Zone (Dropdown) */}
+                <div className="space-y-2">
+                  <label
+                    htmlFor="tenant-zone-select"
+                    className="block text-sm font-bold text-slate-900"
+                  >
                     Bước 1. Chọn dãy / khu vực
-                  </legend>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {ZONE_OPTIONS.map((z) => {
-                      const active = selectedZone === z.value;
-                      return (
-                        <button
-                          key={z.value}
-                          type="button"
-                          onClick={() => {
-                            setSelectedZone(z.value);
-                            setValidationError('');
-                          }}
-                          className={`min-h-[58px] px-3.5 py-2.5 rounded-xl border text-left transition-all flex flex-col justify-center ${
-                            active
-                              ? 'border-sky-700 bg-sky-50 text-sky-950 ring-2 ring-sky-700/20'
-                              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                          }`}
-                        >
-                          <span className="text-sm font-bold leading-snug">{z.label}</span>
-                          <span className="text-xs text-slate-500 mt-0.5">{z.countLabel}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
+                  </label>
+                  <select
+                    id="tenant-zone-select"
+                    value={selectedZone}
+                    onChange={(e) => {
+                      setSelectedZone(e.target.value as ZoneName);
+                      setValidationError('');
+                    }}
+                    className="w-full min-h-[52px] rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-semibold text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-600/15"
+                  >
+                    {ZONE_OPTIONS.map((z) => (
+                      <option key={z.value} value={z.value}>
+                        {z.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
                 {/* Step 2: Select Room */}
                 <div className="space-y-2">
@@ -370,9 +357,6 @@ export function TenantPortal({
                     }}
                     className="w-full h-20 rounded-2xl border-2 border-slate-300 bg-slate-50/70 px-4 text-center font-mono text-4xl font-bold text-slate-950 tabular-nums placeholder:text-slate-300 placeholder:text-2xl placeholder:font-sans focus:border-sky-700 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky-700/15 transition-all"
                   />
-                  <p className="text-xs text-slate-500">
-                    Nếu gửi nhầm, bạn có thể gửi lại — hệ thống sẽ lưu mốc thời gian để chủ trọ chọn bản ghi chuẩn nhất.
-                  </p>
                 </div>
 
                 {validationError && (
